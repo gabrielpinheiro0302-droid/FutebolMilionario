@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futebol Milionário - Ganhe até R$ 5.000 em 7 Dias</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .urgency-banner {
+            background: #ff3333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '💰';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0px); }
+            50% { transform: translate(-50%, -20px); }
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-gradient {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline {
+            font-size: 32px;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subheadline {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #FFD700;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-container {
+            margin: 30px auto;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 30px solid #ff3333;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            margin-left: 8px;
+        }
+
+        .countdown {
+            background: #ff3333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(255, 51, 51, 0.5);
+        }
+
+        .timer {
+            font-size: 48px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            color: #FFD700;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            padding: 40px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .price-section h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .old-price {
+            font-size: 36px;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 72px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin: 20px 0;
+            animation: priceGlow 2s infinite;
+        }
+
+        @keyframes priceGlow {
+            0%, 100% { text-shadow: 3px 3px 6px rgba(0,0,0,0.5); }
+            50% { text-shadow: 0 0 20px #FFD700, 3px 3px 6px rgba(0,0,0,0.5); }
+        }
+
+        .discount-badge {
+            background: #FFD700;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            color: #000;
+            padding: 25px 60px;
+            font-size: 28px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.6);
+        }
+
+        .guarantee {
+            background: rgba(255, 215, 0, 0.1);
+            border: 3px solid #FFD700;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .guarantee h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .social-proof {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 18px;
+        }
+
+        .social-proof h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .counter {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00ff88;
+            margin: 10px 0;
+        }
+
+        .testimonials {
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .testimonials > h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 25px;
+            margin: 20px auto;
+            border-radius: 15px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-left: 5px solid #00ff88;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .testimonial-name {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .testimonial-earnings {
+            color: #00ff88;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .proof-image {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 3px solid #00ff88;
+        }
+
+        .benefits {
+            padding: 50px 20px;
+        }
+
+        .benefits > h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 15px;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            border-left: 5px solid #00ff88;
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .bonus-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 20px;
+            margin: 40px 0;
+        }
+
+        .bonus-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bonus-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 15px;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        .bonus-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .final-cta h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .security-badges {
+            margin-top: 20px;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .warning-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: #1a1a1a;
+        }
+
+        .warning-section h3 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .warning-section p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: #0a0a0a;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .footer p {
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .headline { font-size: 28px; }
+            .subheadline { font-size: 18px; }
+            .new-price { font-size: 56px; }
+            .cta-button { font-size: 22px; padding: 20px 40px; }
+            .video-placeholder { height: 250px; }
+            .timer { font-size: 36px; }
+            .testimonial-earnings { font-size: 24px; }
+            .logo { font-size: 28px; }
+            .play-button { width: 80px; height: 80px; }
+            .play-icon { 
+                border-left: 25px solid #ff3333;
+                border-top: 15px solid transparent;
+                border-bottom: 15px solid transparent;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .urgency-banner { font-size: 14px; padding: 12px; }
+            .headline { font-size: 24px; }
+            .subheadline { font-size: 16px; }
+            .new-price { font-size: 48px; }
+            .cta-button { font-size: 20px; padding: 18px 35px; }
+            .discount-badge { font-size: 20px; padding: 12px 25px; }
+            .countdown { font-size: 20px; margin: 20px 10px; }
+            .timer { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="urgency-banner">
+        ⚠️ PROMOÇÃO ENCERRA EM BREVE! ÚLTIMAS VAGAS DISPONÍVEIS ⚠️
+    </div>
+
+    <div class="hero">
+        <div class="logo"><span class="logo-gradient">⚽ FUTEBOL MILIONÁRIO</span></div>
+        <h1 class="headline">Ganhe até R$ 5.000 em 7 Dias Usando Inteligência Artificial nas Apostas!</h1>
+        <p class="subheadline">Método Comprovado por Milhares de Pessoas que Transformaram R$ 100 em Milhares!</p>
+    </div>
+
+    <div class="video-container">
+        <div class="video-placeholder">
+            <div class="play-button">
+                <div class="play-icon"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="countdown">
+        ⏰ OFERTA EXPIRA EM:
+        <div class="timer" id="countdown">23:47:35</div>
+        Garanta sua vaga AGORA!
+    </div>
+
+    <div class="price-section">
+        <h2>🔥 OFERTA IMPERDÍVEL - APENAS HOJE! 🔥</h2>
+        <div class="old-price">De R$ 119,99</div>
+        <div class="new-price">R$ 19,99</div>
+        <div class="discount-badge">83% DE DESCONTO!</div>
+        <p style="font-size: 20px; margin: 20px 0;">💸 Menos que uma pizza! Invista em seu futuro AGORA!</p>
+        <a href="#comprar" class="cta-button">🚀 QUERO GANHAR DINHEIRO AGORA!</a>
+        <div class="guarantee">
+            <h3>✅ GARANTIA DE 7 DIAS</h3>
+            <p>Se você não obtiver resultados em 7 dias, devolvemos 100% do seu dinheiro!</p>
+        </div>
+    </div>
+
+    <div class="social-proof">
+        <h2>🎯 Junte-se a</h2>
+        <div class="counter" id="students">12.847</div>
+        <p>Pessoas que já estão lucrando com o Futebol Milionário!</p>
+    </div>
+
+    <div class="testimonials">
+        <h2>💰 VEJA QUEM JÁ ESTÁ LUCRANDO!</h2>
+
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">👨</div>
+                <div>
+                    <div class="testimonial-name">João Pedro - São Paulo</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-earnings">💵 Lucrei R$ 8.450 em 5 dias!</div>
+            <p class="testimonial-text">"Não acreditei quando comecei, mas segui o método da IA e em 5 dias já tinha multiplicado minha banca por 10! Consegui pagar todas as minhas contas atrasadas e ainda sobrou!"</p>
+            <img src="https://via.placeholder.com/400x300/00ff88/ffffff?text=Comprovante+R$8.450" alt="Comprovante" class="proof-image">
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">👩</div>
+                <div>
+                    <div class="testimonial-name">Maria Silva - Rio de Janeiro</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-earnings">💵 R$ 12.300 em 7 dias!</div>
+            <p class="testimonial-text">"Estava desempregada e desesperada. Investi meus últimos R$ 200 seguindo o sistema e em uma semana já tinha R$ 12.300! Mudou minha vida completamente!"</p>
+            <img src="https://via.placeholder.com/400x300/FFD700/000000?text=Saldo+R$12.300" alt="Comprovante" class="proof-image">
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">👨</div>
+                <div>
+                    <div class="testimonial-name">Carlos Eduardo - Minas Gerais</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-earnings">💵 R$ 6.890 em apenas 3 dias!</div>
+            <p class="testimonial-text">"Funcionou RÁPIDO demais! No terceiro dia já tinha lucrado quase 7 mil reais. Nunca vi nada igual. O método da IA realmente funciona!"</p>
+            <img src="https://via.placeholder.com/400x300/ff3333/ffffff?text=PIX+R$6.890" alt="Comprovante" class="proof-image">
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">👩</div>
+                <div>
+                    <div class="testimonial-name">Ana Paula - Bahia</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-earnings">💵 R$ 15.700 em 10 dias!</div>
+            <p class="testimonial-text">"Comecei com R$ 300 e em 10 dias já estava com mais de 15 mil na conta! Comprei um carro usado à vista e ainda estou lucrando todo dia. Sensacional!"</p>
+            <img src="https://via.placeholder.com/400x300/2a5298/ffffff?text=Extrato+R$15.700" alt="Comprovante" class="proof-image">
+        </div>
+    </div>
+
+    <div class="benefits">
+        <h2>🎁 O QUE VOCÊ VAI RECEBER:</h2>
+
+        <div class="benefit-item">
+            <div class="benefit-icon">🤖</div>
+            <div class="benefit-title">Sistema de IA Exclusivo</div>
+            <p>Algoritmos que analisam milhares de partidas e identificam as melhores oportunidades em segundos!</p>
+        </div>
+
+        <div class="benefit-item">
+            <div class="benefit-icon">📊</div>
+            <div class="benefit-title">Planilhas Automatizadas</div>
+            <p>Gestão de banca profissional para maximizar seus lucros e minimizar riscos!</p>
+        </div>
+
+        <div class="benefit-item">
+            <div class="benefit-icon">🎯</div>
+            <div class="benefit-title">Estratégias Comprovadas</div>
+            <p>Métodos testados que geram ROI de 20%+ ao mês - resultados em 7 dias!</p>
+        </div>
+
+        <div class="benefit-item">
+            <div class="benefit-icon">📱</div>
+            <div class="benefit-title">Suporte 24/7</div>
+            <p>Grupo VIP no WhatsApp com dicas diárias e suporte instantâneo!</p>
+        </div>
+
+        <div class="benefit-item">
+            <div class="benefit-icon">🎓</div>
+            <div class="benefit-title">Vídeo-Aulas Completas</div>
+            <p>Passo a passo detalhado para iniciantes - comece do zero e lucre rápido!</p>
+        </div>
+    </div>
+
+    <div class="bonus-section">
+        <h2 class="bonus-title">🎁 BÔNUS EXCLUSIVOS (Valor R$ 497)</h2>
+
+        <div class="bonus-item">
+            <h3>🔥 BÔNUS #1: Lista VIP de Jogos</h3>
+            <p>Receba diariamente os 5 melhores jogos selecionados pela IA - prontos para apostar!</p>
+        </div>
+
+        <div class="bonus-item">
+            <h3>💎 BÔNUS #2: Estratégia Turbo</h3>
+            <p>Método secreto para multiplicar R$ 100 em R$ 1.000 em 48 horas!</p>
+        </div>
+
+        <div class="bonus-item">
+            <h3>🚀 BÔNUS #3: Comunidade Exclusiva</h3>
+            <p>Acesso ao grupo VIP com apostadores que lucram R$ 5.000+ por semana!</p>
+        </div>
+
+        <div class="bonus-item">
+            <h3>📈 BÔNUS #4: Mentoria Ao Vivo</h3>
+            <p>Lives semanais com especialistas mostrando apostas em tempo real!</p>
+        </div>
+    </div>
+
+    <div class="final-cta" id="comprar">
+        <h2>⚡ ÚLTIMA CHANCE!</h2>
+        <p>Não perca a oportunidade de mudar sua vida financeira em 7 dias!</p>
+        <a href="https://pay.hotmart.com/seu-link-aqui" class="cta-button">💰 SIM! QUERO LUCRAR AGORA POR R$ 19,99!</a>
+        <p class="security-badges">🔒 Pagamento 100% Seguro | ✅ Acesso Imediato | 🎁 Garantia de 7 Dias</p>
+    </div>
+
+    <div class="warning-section">
+        <h3>⚠️ AVISO IMPORTANTE:</h3>
+        <p>
+            Esta oferta de R$ 19,99 é limitada e pode acabar a qualquer momento.<br>
+            O preço normal de R$ 119,99 será restaurado em breve.<br>
+            <strong style="color: #00ff88;">Apenas as primeiras 100 pessoas terão esse desconto!</strong>
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Futebol Milionário. Todos os direitos reservados.</p>
+        <p>Aviso Legal: Apostas envolvem risco financeiro. Aposte apenas valores que pode perder. Resultados podem variar.</p>
+    </div>
+
+    <script>
+        // Contador regressivo
+        function updateCountdown() {
+            const timer = document.getElementById('countdown');
+            if (!timer) return;
+            
+            let parts = timer.textContent.split(':');
+            let hours = parseInt(parts[0]);
+            let minutes = parseInt(parts[1]);
+            let seconds = parseInt(parts[2]);
+
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    if (hours < 0) {
+                        hours = 23;
+                    }
+                }
+            }
+
+            timer.textContent = 
+                String(hours).padStart(2, '0') + ':' + 
+                String(minutes).padStart(2, '0') + ':' + 
+                String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        // Contador de alunos
+        let students = 12847;
+        setInterval(() => {
+            students += Math.floor(Math.random() * 3);
+            const studentsElement = document.getElementById('students');
+            if (studentsElement) {
+                studentsElement.textContent = students.toLocaleString('pt-BR');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
